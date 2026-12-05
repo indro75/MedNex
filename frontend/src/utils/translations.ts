@@ -9,8 +9,8 @@ export const TRANSLATIONS = {
   en: {
     // Brand
     brandName: 'MedNex',
-    brandTagline: 'Easy Healthcare Helper',
-    connectedRegion: 'Connected Region: Khulna Division, Bangladesh',
+    brandTagline: 'AI Healthcare • SDG 3',
+    connectedRegion: 'Bangladesh Pilot: Khulna Division (Scaling Nationwide)',
 
     // Global Nav
     navHome: 'Home',

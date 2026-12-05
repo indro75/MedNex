@@ -1,5 +1,5 @@
-import React from 'react';
-import { Link } from 'react-router-dom';
+import React, { useEffect } from 'react';
+import { Link, useLocation } from 'react-router-dom';
 import {
   Stethoscope,
   MapPin,
@@ -14,11 +14,26 @@ import {
   PhoneCall,
   Sparkles,
   Building2,
+  HeartHandshake,
+  TrendingUp,
+  Layers,
+  Globe2,
 } from 'lucide-react';
-import { useHealth } from '../context/HealthContext';
 
 export const LandingPage: React.FC = () => {
-  const { t } = useHealth();
+  const location = useLocation();
+
+  useEffect(() => {
+    if (location.hash) {
+      const id = location.hash.replace('#', '');
+      const el = document.getElementById(id);
+      if (el) {
+        setTimeout(() => {
+          el.scrollIntoView({ behavior: 'smooth' });
+        }, 50);
+      }
+    }
+  }, [location.hash]);
 
   const features = [
     {
@@ -94,11 +109,11 @@ export const LandingPage: React.FC = () => {
           {/* Left Text Column */}
           <div className="lg:col-span-7 space-y-6 text-center lg:text-left">
             <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-blue-50 border border-blue-200 text-blue-700 text-xs sm:text-sm font-semibold">
-              <Sparkles className="w-4 h-4 text-blue-600" />
-              <span>Smarter Healthcare • Better Decisions</span>
+              <Sparkles className="w-4 h-4 text-blue-600 shrink-0" />
+              <span>Aethermind 2026 • Medical &amp; Healthcare</span>
               <span className="hidden sm:inline text-slate-400">|</span>
-              <span className="hidden sm:inline text-teal-700 font-medium">
-                Khulna Division Ready
+              <span className="hidden sm:inline text-teal-700 font-semibold">
+                UN SDG 3 (Targets 3.8 &amp; 3.d)
               </span>
             </div>
 
@@ -108,7 +123,7 @@ export const LandingPage: React.FC = () => {
             </h1>
 
             <p className="text-lg sm:text-xl text-slate-600 max-w-2xl leading-relaxed">
-              A friendly healthcare assistant that helps you understand symptoms in plain words, find verified doctors in Khulna, read medical reports easily, and access 24/7 emergency support.
+              Bridging Bangladesh&apos;s specialist access gap outside Dhaka and disconnected emergency care—starting with Khulna Division. Triage symptoms safely, find BMDC-verified doctors, decode lab reports, and reach 999 support in seconds.
             </p>
 
             <div className="flex flex-col sm:flex-row items-center gap-4 justify-center lg:justify-start pt-2">
@@ -232,7 +247,7 @@ export const LandingPage: React.FC = () => {
       </section>
 
       {/* Core Features Section */}
-      <section id="features" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10">
+      <section id="features" className="scroll-mt-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10">
         <div className="text-center max-w-3xl mx-auto space-y-4 mb-16">
           <span className="text-xs font-bold uppercase tracking-wider text-blue-600 bg-blue-50 px-3 py-1 rounded-full border border-blue-200">
             Healthcare Services
@@ -288,7 +303,7 @@ export const LandingPage: React.FC = () => {
       </section>
 
       {/* How It Works Section */}
-      <section id="how-it-works" className="bg-slate-100/70 py-20 border-y border-slate-200/80">
+      <section id="how-it-works" className="scroll-mt-24 bg-slate-100/70 py-20 border-y border-slate-200/80">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-2xl mx-auto space-y-4 mb-16">
             <span className="text-xs font-bold uppercase tracking-wider text-teal-700 bg-teal-50 px-3 py-1 rounded-full border border-teal-200">
@@ -345,8 +360,99 @@ export const LandingPage: React.FC = () => {
         </div>
       </section>
 
+      {/* UN SDG 3 Alignment & Sustainable Business Model Section */}
+      <section id="business-model" className="scroll-mt-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+        <div className="text-center max-w-3xl mx-auto space-y-4">
+          <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-teal-700 bg-teal-50 px-3 py-1 rounded-full border border-teal-200">
+            <Globe2 className="w-3.5 h-3.5" />
+            UN SDG 3 Impact &amp; Sustainable Business Model
+          </span>
+          <h2 className="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">
+            Built for Social Good &amp; Nationwide Sustainability
+          </h2>
+          <p className="text-slate-600 text-base sm:text-lg">
+            Aligned with Aethermind 2026 (Category 2.2: Medical &amp; Healthcare), MedNex solves Bangladesh&apos;s specialist shortage outside Dhaka and fragmented emergency pharmacy access.
+          </p>
+        </div>
+
+        {/* UN SDG 3 Cards */}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div className="bg-white rounded-2xl p-6 border border-teal-200 shadow-xs space-y-3">
+            <div className="inline-flex items-center gap-2 px-2.5 py-1 rounded-lg bg-teal-50 text-teal-700 text-xs font-extrabold">
+              <HeartHandshake className="w-4 h-4" />
+              <span>SDG Target 3.8</span>
+            </div>
+            <h3 className="text-lg font-bold text-slate-900">Universal Health Coverage</h3>
+            <p className="text-sm text-slate-600 leading-relaxed">
+              Connects citizens outside Dhaka to BMDC-verified specialists, transparent consultation fees, and plain-English diagnostic lab literacy—reducing delayed treatment and quack referrals.
+            </p>
+          </div>
+
+          <div className="bg-white rounded-2xl p-6 border border-red-200 shadow-xs space-y-3">
+            <div className="inline-flex items-center gap-2 px-2.5 py-1 rounded-lg bg-red-50 text-red-700 text-xs font-extrabold">
+              <AlertCircle className="w-4 h-4" />
+              <span>SDG Target 3.d</span>
+            </div>
+            <h3 className="text-lg font-bold text-slate-900">Early Warning &amp; Emergency Risk</h3>
+            <p className="text-sm text-slate-600 leading-relaxed">
+              Real-time red-flag symptom interception (&lt;50ms) triggers immediate 999 dispatch routing, verified 24/7 ICU ambulance directories, and clinical first-aid + CPR pacing.
+            </p>
+          </div>
+
+          <div className="bg-white rounded-2xl p-6 border border-blue-200 shadow-xs space-y-3">
+            <div className="inline-flex items-center gap-2 px-2.5 py-1 rounded-lg bg-blue-50 text-blue-700 text-xs font-extrabold">
+              <Layers className="w-4 h-4" />
+              <span>SDG Target 3.4 &amp; Real AI</span>
+            </div>
+            <h3 className="text-lg font-bold text-slate-900">NCD Prevention &amp; Domain AI</h3>
+            <p className="text-sm text-slate-600 leading-relaxed">
+              Beyond basic LLM wrappers: combines TF-IDF + Naive Bayes clinical triage, biomarker interval evaluation for diabetes/liver/CBC, and Bangladeshi drug-interaction verification.
+            </p>
+          </div>
+        </div>
+
+        {/* Business Model & Unit Economics */}
+        <div className="bg-slate-900 text-white rounded-3xl p-8 sm:p-10 shadow-xl grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <div className="lg:col-span-5 space-y-4">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-500/20 border border-blue-400/30 text-blue-200 text-xs font-bold">
+              <TrendingUp className="w-4 h-4" />
+              <span>Sustainable Hybrid Revenue Model</span>
+            </div>
+            <h3 className="text-2xl sm:text-3xl font-extrabold tracking-tight">
+              Free for Citizens, Funded by Healthcare Efficiency
+            </h3>
+            <p className="text-sm text-slate-300 leading-relaxed">
+              Core symptom triage, 999 dispatch, first aid, and medicine checks remain 100% free for patients, while B2B clinic SaaS, chamber serials, and pharmacy/lab network fees make MedNex self-sustaining across all 64 districts.
+            </p>
+          </div>
+
+          <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div className="bg-slate-800/80 border border-slate-700 rounded-2xl p-4 space-y-1.5">
+              <p className="text-xs font-bold text-teal-400 uppercase tracking-wider">1. Patient B2C (Freemium)</p>
+              <p className="text-sm font-bold text-white">৳0 Core Safety &amp; Triage</p>
+              <p className="text-xs text-slate-300">Free triage, 999 SOS, BMI &amp; drug checks. Optional ৳49/mo family chronic vault &amp; lab report history.</p>
+            </div>
+            <div className="bg-slate-800/80 border border-slate-700 rounded-2xl p-4 space-y-1.5">
+              <p className="text-xs font-bold text-blue-400 uppercase tracking-wider">2. Chamber Serials &amp; SaaS</p>
+              <p className="text-sm font-bold text-white">৳15–25 / Booking + SaaS</p>
+              <p className="text-xs text-slate-300">Digital queue management, pre-triage patient summaries, and verified BMDC discovery for regional chambers.</p>
+            </div>
+            <div className="bg-slate-800/80 border border-slate-700 rounded-2xl p-4 space-y-1.5">
+              <p className="text-xs font-bold text-amber-400 uppercase tracking-wider">3. Pharmacy &amp; Diagnostics</p>
+              <p className="text-sm font-bold text-white">5–8% Referral Commission</p>
+              <p className="text-xs text-slate-300">Verified local pharmacy stock routing, ambulance coordination, and diagnostic center lab test referrals.</p>
+            </div>
+            <div className="bg-slate-800/80 border border-slate-700 rounded-2xl p-4 space-y-1.5">
+              <p className="text-xs font-bold text-emerald-400 uppercase tracking-wider">4. B2B / NGO Wellness</p>
+              <p className="text-sm font-bold text-white">Annual Institutional Tier</p>
+              <p className="text-xs text-slate-300">Preventive screening, BMI/NCD dashboards, and emergency triage for universities, RMG factories, and NGOs.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* About Us & Regional Deployment Section */}
-      <section id="about-us" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <section id="about-us" className="scroll-mt-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="bg-white rounded-3xl border border-slate-200 p-8 sm:p-12 shadow-sm grid grid-cols-1 lg:grid-cols-2 gap-10 items-center">
           <div className="space-y-5">
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-teal-50 border border-teal-200 text-teal-800 text-xs font-semibold">

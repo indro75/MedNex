@@ -44,9 +44,9 @@ export const Sidebar: React.FC = () => {
   return (
     <aside className="w-64 bg-white border-r border-slate-200 flex flex-col h-screen sticky top-0 shrink-0">
       {/* Brand Header */}
-      <div className="h-18 px-5 border-b border-slate-100 flex items-center justify-between">
-        <NavLink to="/dashboard" className="flex items-center gap-2.5">
-          <div className="w-9 h-9 rounded-xl bg-blue-600 flex items-center justify-center text-white shadow-md shadow-blue-500/20">
+      <div className="h-16 px-5 border-b border-slate-200 flex items-center justify-between">
+        <NavLink to="/" className="flex items-center gap-2.5 group">
+          <div className="w-9 h-9 rounded-xl bg-blue-600 flex items-center justify-center text-white shadow-md shadow-blue-500/20 group-hover:bg-blue-700 transition">
             <Activity className="w-5 h-5 stroke-[2.5]" />
           </div>
           <div>
@@ -54,7 +54,7 @@ export const Sidebar: React.FC = () => {
               Med<span className="text-blue-600">Nex</span>
             </span>
             <span className="block text-[10px] font-semibold uppercase tracking-wider text-teal-600 -mt-1">
-              Khulna Portal
+              Bangladesh Portal
             </span>
           </div>
         </NavLink>

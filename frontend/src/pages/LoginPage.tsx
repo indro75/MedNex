@@ -114,6 +114,17 @@ export const LoginPage: React.FC = () => {
             <span>Sign In</span>
             <ArrowRight className="w-4 h-4" />
           </button>
+
+          <button
+            type="button"
+            onClick={async () => {
+              await login('demo.patient@mednex.org', 'demo1234');
+              navigate('/dashboard');
+            }}
+            className="w-full py-2.5 px-4 bg-teal-50 hover:bg-teal-100 text-teal-800 border border-teal-200 rounded-xl text-xs font-bold transition flex items-center justify-center gap-2"
+          >
+            <span>1-Click Demo Patient Access (Judges / Preview)</span>
+          </button>
         </form>
 
         <div className="pt-2 text-center text-xs text-slate-500">

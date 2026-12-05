@@ -21,7 +21,7 @@ export const Footer: React.FC = () => {
               </span>
             </Link>
             <p className="text-slate-400 text-sm leading-relaxed max-w-sm">
-              Your Health, Smarter. Your Care, Closer. An easy-to-use healthcare helper making doctor discovery, emergency ambulance services, and health guidance accessible to everyone in Khulna, Bangladesh.
+              Your Health, Smarter. Your Care, Closer. An AI-assisted clinical triage and verified care platform built for Aethermind 2026 (Category: Medical &amp; Healthcare • UN SDG 3), starting with Khulna Division and scaling across Bangladesh.
             </p>
             <div className="pt-2 text-xs text-slate-400 space-y-1.5">
               <div className="flex items-center gap-2">
@@ -90,14 +90,19 @@ export const Footer: React.FC = () => {
             </h4>
             <ul className="space-y-2.5 text-sm">
               <li>
-                <a href="#how-it-works" className="hover:text-blue-400 transition">
+                <Link to="/#how-it-works" className="hover:text-blue-400 transition">
                   {t('navHowItWorks')}
-                </a>
+                </Link>
               </li>
               <li>
-                <a href="#about-us" className="hover:text-blue-400 transition">
+                <Link to="/#business-model" className="hover:text-blue-400 transition">
+                  SDG 3 &amp; Business Model
+                </Link>
+              </li>
+              <li>
+                <Link to="/#about-us" className="hover:text-blue-400 transition">
                   {t('navAbout')}
-                </a>
+                </Link>
               </li>
               <li>
                 <Link to="/login" className="hover:text-blue-400 transition">
@@ -155,7 +160,7 @@ export const Footer: React.FC = () => {
 
         {/* Copyright */}
         <div className="mt-8 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-500 gap-4">
-          <p>© {new Date().getFullYear()} MedNex Health. All rights reserved.</p>
+          <p>© {new Date().getFullYear()} MedNex Health • Aethermind 2026 (MIT Open Source).</p>
           <p className="flex items-center gap-1">
             Built for safer, smarter healthcare in Bangladesh{' '}
             <Heart className="w-3.5 h-3.5 text-red-500 fill-red-500 inline" />

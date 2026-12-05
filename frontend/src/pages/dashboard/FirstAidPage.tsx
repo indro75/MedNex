@@ -182,8 +182,8 @@ export const FirstAidPage: React.FC = () => {
         />
       </div>
 
-      {/* Horizontal Category Pill Carousel */}
-      <div className="flex gap-2.5 overflow-x-auto pb-2 scrollbar-none">
+      {/* Category Pill Grid / Carousel */}
+      <div className="flex flex-wrap gap-2 pb-1">
         {filteredGuides.map((guide) => {
           const isSelected = selectedGuide.id === guide.id;
           const guideLabel = guide.title.split('(')[0];
@@ -191,7 +191,7 @@ export const FirstAidPage: React.FC = () => {
             <button
               key={guide.id}
               onClick={() => setSelectedGuide(guide)}
-              className={`flex items-center gap-2.5 px-4 py-2.5 rounded-2xl text-xs font-bold whitespace-nowrap transition border ${
+              className={`flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-bold whitespace-nowrap transition border ${
                 isSelected
                   ? 'bg-blue-600 text-white border-blue-600 shadow-sm'
                   : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-50'

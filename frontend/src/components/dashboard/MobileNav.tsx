@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { NavLink } from 'react-router-dom';
+import { NavLink, useNavigate } from 'react-router-dom';
 import {
   LayoutDashboard,
   Stethoscope,
@@ -13,13 +13,24 @@ import {
   Pill,
   History,
   Settings,
-  PhoneCall
+  PhoneCall,
+  Home,
+  LogOut
 } from 'lucide-react';
 import { useHealth } from '../../context/HealthContext';
+import { useAuth } from '../../context/AuthContext';
 
 export const MobileNav: React.FC = () => {
   const [drawerOpen, setDrawerOpen] = useState(false);
   const { t } = useHealth();
+  const { isAuthenticated, logout } = useAuth();
+  const navigate = useNavigate();
+
+  const handleLogout = () => {
+    logout();
+    setDrawerOpen(false);
+    navigate('/');
+  };
 
   const drawerItems = [
     { name: t('sideFirstAid'), path: '/dashboard/first-aid', icon: LifeBuoy },
@@ -96,8 +107,14 @@ export const MobileNav: React.FC = () => {
 
       {/* Slide-over Drawer for Extra Services */}
       {drawerOpen && (
-        <div className="fixed inset-0 z-50 md:hidden flex justify-end bg-slate-900/50 backdrop-blur-xs">
-          <div className="w-72 bg-white h-full p-5 flex flex-col justify-between shadow-2xl">
+        <div
+          onClick={() => setDrawerOpen(false)}
+          className="fixed inset-0 z-50 md:hidden flex justify-end bg-slate-900/50 backdrop-blur-xs"
+        >
+          <div
+            onClick={(e) => e.stopPropagation()}
+            className="w-72 bg-white h-full p-5 flex flex-col justify-between shadow-2xl overflow-y-auto"
+          >
             <div>
               <div className="flex items-center justify-between pb-4 border-b border-slate-100">
                 <div className="flex items-center gap-2">
@@ -109,7 +126,9 @@ export const MobileNav: React.FC = () => {
                   </span>
                 </div>
                 <button
+                  type="button"
                   onClick={() => setDrawerOpen(false)}
+                  aria-label="Close Menu"
                   className="p-1.5 text-slate-400 hover:text-slate-700 rounded-lg"
                 >
                   <X className="w-5 h-5" />
@@ -120,7 +139,7 @@ export const MobileNav: React.FC = () => {
               <div className="my-4 p-3 bg-red-50 border border-red-200 rounded-xl flex items-center justify-between">
                 <div>
                   <p className="text-xs font-bold text-red-700">Khulna Emergency</p>
-                  <p className="text-[11px] text-red-600">Ambulance & Police: 999</p>
+                  <p className="text-[11px] text-red-600">Ambulance &amp; Police: 999</p>
                 </div>
                 <a
                   href="tel:999"
@@ -147,7 +166,7 @@ export const MobileNav: React.FC = () => {
                         }`
                       }
                     >
-                      <Icon className="w-4 h-4" />
+                      <Icon className="w-4 h-4 shrink-0" />
                       <span>{item.name}</span>
                     </NavLink>
                   );
@@ -155,8 +174,30 @@ export const MobileNav: React.FC = () => {
               </div>
             </div>
 
-            <div className="pt-4 border-t border-slate-100 text-center text-xs text-slate-400">
-              MedNex Health • Khulna, Bangladesh
+            <div className="pt-4 border-t border-slate-100 space-y-2.5">
+              <div className="grid grid-cols-2 gap-2">
+                <NavLink
+                  to="/"
+                  onClick={() => setDrawerOpen(false)}
+                  className="flex items-center justify-center gap-1.5 py-2 px-3 rounded-xl border border-slate-200 text-xs font-semibold text-slate-700 hover:bg-slate-50"
+                >
+                  <Home className="w-3.5 h-3.5" />
+                  <span>Main Site</span>
+                </NavLink>
+                {isAuthenticated && (
+                  <button
+                    type="button"
+                    onClick={handleLogout}
+                    className="flex items-center justify-center gap-1.5 py-2 px-3 rounded-xl border border-red-200 bg-red-50 text-xs font-semibold text-red-700 hover:bg-red-100"
+                  >
+                    <LogOut className="w-3.5 h-3.5" />
+                    <span>Log Out</span>
+                  </button>
+                )}
+              </div>
+              <p className="text-center text-xs text-slate-400">
+                MedNex Health • Bangladesh
+              </p>
             </div>
           </div>
         </div>

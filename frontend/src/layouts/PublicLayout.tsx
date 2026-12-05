@@ -6,7 +6,7 @@ import { EmergencyBanner } from '../components/common/EmergencyBanner';
 
 export const PublicLayout: React.FC = () => {
   return (
-    <div className="min-h-screen flex flex-col bg-slate-50 text-slate-900">
+    <div className="min-h-screen flex flex-col bg-slate-50 text-slate-900 overflow-x-clip">
       <EmergencyBanner />
       <Navbar />
       <main className="flex-1">

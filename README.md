@@ -1,228 +1,184 @@
-# MedNex – AI-Powered Healthcare Assistance Platform
+# MedNex – AI-Powered Healthcare Assistance & Clinical Triage Platform
 
-> **Course:** CSE4104 – Software Engineering Project  
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](./LICENSE)
+[![Event](https://img.shields.io/badge/Hackathon-Aethermind%202026%20(BUCC)-dc2626.svg)](#aethermind-2026-alignment)
+[![Category](https://img.shields.io/badge/Category-2.2%20Medical%20%26%20Healthcare-0d9488.svg)](#problem-statement--solution-fit)
+[![UN SDG](https://img.shields.io/badge/UN%20SDG%203-Targets%203.8%20%26%203.d-16a34a.svg)](#un-sdg-alignment--measurable-impact)
+
 > **Tagline:** Smarter Healthcare. Better Decisions.  
-> **Primary Market:** Bangladesh  
-> **Initial Sample Region:** Khulna  
-> **Project Type:** AI/ML-Powered Healthcare Assistance Web Application  
-> **Specification Document:** [Software Requirements Specification (SRS.md)](./SRS.md)
+> **Competition:** Aethermind 2026 — The National Innovation Challenge (BRAC University Computer Club)  
+> **Competition Theme:** AI and Software for Social Good with a Sustainable Business Model  
+> **Category:** 2.2 Medical and Healthcare  
+> **Primary Market:** Bangladesh (Initial Pilot Region: Khulna Division → Scaling Nationwide to 64 Districts)
 
 ---
 
-## 👥 Team Information
+## 📌 Submission & Documentation Links
 
-| Role | Student Name | Student ID | Academic Email | Contribution Area |
-|---|---|---|---|---|
-| **Team Lead / Full-Stack** | [Student Name 1] | [Student ID 1] | student1@university.edu.bd | Full-Stack Architecture, AI & Triage |
-| **Backend / ML Engineer** | [Student Name 2] | [Student ID 2] | student2@university.edu.bd | FastAPI REST APIs, ML Models & DB |
-| **Frontend / UI-UX** | [Student Name 3] | [Student ID 3] | student3@university.edu.bd | React 19 Client, Responsive UI & Flow |
-| **QA / Technical Writer** | [Student Name 4] | [Student ID 4] | student4@university.edu.bd | SRS Documentation, Testing & UML |
+- **Live Frontend Prototype (Round 1):** `[Add Deployed Vercel / Netlify URL]`
+- **Lean Canvas & Pitch Deck (PDF):** `[Add Public Google Drive Link]` *(See 7-slide draft in [`HACKATHON_SUBMISSION.md`](./HACKATHON_SUBMISSION.md))*
+- **3-Minute Video Pitch (YouTube):** `[Add Public / Unlisted YouTube Link]` *(See timestamped script in [`HACKATHON_SUBMISSION.md`](./HACKATHON_SUBMISSION.md))*
+- **Phase Status:** Round 1 Static Frontend Mockup & Documentation *(compliant with Aethermind Rules 3.2 & 5.3)*
 
-*(Please replace placeholders with your team members' actual names and IDs).*
+---
 
-### Repository folder ↔ member ownership
+## 🎯 Problem Statement & Solution Fit
 
-The repository is divided into four main folders, one per member, following [TEAM_WORK_DISTRIBUTION.md](./TEAM_WORK_DISTRIBUTION.md):
+Bangladesh faces two acute, interconnected healthcare delivery challenges outside Dhaka:
 
-| Folder | Member | Ownership |
+1. **Few Specialist Doctors Outside Dhaka:**  
+   With ~170 million residents and specialist doctors heavily concentrated in Dhaka, citizens in regional cities and rural upazilas struggle to interpret symptoms, end up at the wrong department or unqualified practitioners, and cannot decipher complex diagnostic laboratory reports.
+2. **Disconnected Pharmacies, Labs & Emergency Supply:**  
+   Patients have no unified way to verify Bangladeshi medicine safety and drug-drug interactions, check transparent consultation fees, or reach 24/7 ICU ambulances and hospital emergency rooms quickly during life-threatening crises.
+
+### How MedNex Solves This
+MedNex bridges clinical triage, verified specialist discovery, diagnostic report literacy, medicine safety, and 999 emergency routing into one mobile-first platform—**piloted with real BMDC-verified data from Khulna Division** and architected to scale nationwide across Bangladesh.
+
+### Core Medical Safety Guarantees
+- **Triage, Not Autonomous Diagnosis:** MedNex recommends clinical specialties and explains lab numbers in plain English without issuing unauthorized diagnoses or changing prescriptions.
+- **Zero-Hallucination Registry:** Every doctor includes verified BMDC registration numbers, real Khulna hospitals (KMCH, Gazi Medical College, Fortis Escorts, Shaheed Sheikh Abu Naser), and active 24/7 ambulance contacts.
+- **<50ms Emergency Interception:** Life-threatening patterns (suspected cardiac arrest, stroke, airway compromise, severe hemorrhage) suppress routine flows and trigger immediate **National 999** emergency dispatch guidance.
+
+---
+
+## 🌍 UN SDG Alignment & Measurable Impact
+
+MedNex directly supports **UN Sustainable Development Goal 3: Good Health and Well-being**, targeting:
+
+| SDG Target | Alignment & How MedNex Contributes | Measurable Impact Indicators |
 |---|---|---|
-| [`frontend/`](./frontend/) | Member 1 | Frontend — React client, UI/UX |
-| [`backend/`](./backend/) | Member 2 | Backend — REST APIs, auth, server |
-| [`database/`](./database/) | Member 3 | Database — schema, seed data, dev SQLite |
-| [`ai/`](./ai/) | Member 4 | AI engineering — ML/NLP engine, safety |
-
-Each folder has its own README listing that member's responsibilities. The shared handoff doc is [TEAM_WORK_DISTRIBUTION.md](./TEAM_WORK_DISTRIBUTION.md); ERD and full specs are in [SRS.md](./SRS.md) and [DOCUMENTATION.md](./DOCUMENTATION.md).
+| **SDG Target 3.8** *(Universal Health Coverage)* | Connects patients outside Dhaka to BMDC-verified specialists, transparent consultation fees (BDT ৳), plain-language diagnostic lab decoding, and safe essential medicine verification. | • % of users outside Dhaka routed to the correct clinical specialty on first visit<br>• Reduction in unnecessary/duplicate diagnostic & chamber visits |
+| **SDG Target 3.d** *(Early Warning & Health Risk Management)* | Instant red-flag symptom interception, 1-tap `999` emergency dialing, verified 24/7 ICU ambulance directories, and clinical first-aid + CPR metronome guidance for bystanders. | • Time-to-triage (<500ms) and time-to-emergency dispatch (<2 taps to `999`)<br>• Bystander readiness via 100–120 BPM CPR pacing |
+| **SDG Target 3.4** *(Non-Communicable Disease Prevention)* | Early flagging of pre-diabetes (`HbA1c`, `FBS`), dyslipidemia (`LDL/HDL`), anemia (`Hemoglobin`), liver anomalies (`SGPT`), and longitudinal BMI/BMR wellness tracking. | • Number of abnormal chronic biomarkers flagged early for physician follow-up<br>• Longitudinal BMI tracking retention |
 
 ---
 
-## 🌟 Overview & Mission
+## 💼 Sustainable Business Model & Scalability
 
-MedNex is a modern, ethical, AI-assisted healthcare platform created to bridge the accessibility gap in healthcare information and emergency medical triage. Built with clinical safety guidelines at its core, MedNex prioritizes life-saving triage, verified local doctor discovery, diagnostic report understanding, and direct emergency connections.
+MedNex combines **social impact for citizens** with **B2B2C healthcare SaaS and network unit economics**:
 
-### Core Medical Safety Guarantee
-- **No Hallucinated Doctors:** Every doctor, BMDC registration number, hospital contact, and ambulance pool is strictly verified against real medical records in Khulna, Bangladesh.
-- **Triage, Not Diagnosis:** MedNex assists patients in understanding urgency and navigating to appropriate medical specialists without issuing unauthorized diagnostic claims.
-- **Emergency Priority:** Acute life-threatening symptoms (e.g., chest pain with breathlessness, stroke indicators) instantly activate immediate **999 Emergency Dispatch** guidance.
+| Revenue Stream | Target Customer | Pricing / Economics | Social Impact Safeguard |
+|---|---|---|---|
+| **1. Freemium Citizen Access (B2C)** | Patients & Families | **৳0** Core Triage, 999 SOS, First Aid, Basic Drug Check; Optional **৳49/month** Family Chronic & Lab Vault | Life-saving triage & emergency tools remain **100% free forever** |
+| **2. Chamber Serial & Clinic SaaS (B2B)** | Private Chambers & Regional Clinics | **৳15–25** per confirmed serial booking + **৳1,500/month** clinic queue & pre-triage dashboard | Zero hidden patient surcharges; reduces chamber overcrowding |
+| **3. Pharmacy & Diagnostic Network** | Verified Pharmacies & Diagnostic Labs | **5–8%** verified lab package & medicine order referral commission | Combats counterfeit drugs and disconnected emergency supply |
+| **4. Institutional / NGO Wellness** | RMG Factories, Universities, NGOs | **৳50,000+/year** bulk employee/student screening & NCD analytics | Scales preventive care across underserved workforces |
 
 ---
 
-## 🚀 The 7 Core Features
+## 🚀 The 7 Core Product Modules
 
-| Feature | Description | Key Capabilities |
+| # | Module | Key Capabilities |
 |---|---|---|
-| **1. AI Symptom Checker** | NLP-driven clinical symptom evaluation & triage | Free-text symptom input, interactive body region selector, duration & pain scale sliders, emergency warning flags, and specialty mapping (Cardiology, Neurology, etc.). |
-| **2. Find Nearby Specialists** | Location-aware doctor and hospital discovery in Khulna | GPS permission or manual Khulna area selection (Sadar, Sonadanga, Boyra, etc.), specialty filters, BMDC registrations, consultation fees (BDT ৳), visiting hours, interactive map & list views, 1-click calling & Google Maps directions. |
-| **3. AI First Aid Assistant** | Standard clinical emergency guidance protocols | Structured step-by-step procedures for burns, lacerations, choking (Heimlich), nosebleeds, sprains (R.I.C.E.), fainting, heat exhaustion, animal/snake bites; side-by-side DOs & DON'Ts; and 999 triggers. |
-| **4. Medical Report Analyzer** | OCR-powered laboratory document parsing | Drag-and-drop document upload (PDF, JPG, PNG) + instant presets (CBC Anemia, Lipid Profile, Pre-diabetes, LFT); parameter table with units & reference ranges; plain-language AI explanation; and doctor discussion checklists. |
-| **5. Emergency Ambulance Finder** | Khulna emergency dispatch & hospital ER directory | Prominent pulsating 999 hotline dialer; verified 24/7 ICU & Standard ambulance providers in Khulna; transparent pricing & response times; 24/7 hospital emergency rooms. |
-| **6. Daily Fitness & BMI Tracker** | Adult anthropometric analytics & tracking | Weight (kg) & Height (cm) calculator using $BMI = \text{weight} / \text{height}^2$; adult WHO classification; longitudinal weight change chart using Recharts; metabolic hydration, sleep & cardio guidance. |
-| **7. AI Medicine Information Checker** | Pharmaceutical safety & drug interactions | Search by brand or generic name; package image OCR scanning simulation; verified Bangladeshi pharmaceutical database (Square, Beximco, Incepta, etc.); side effects, warnings, and food interactions. |
+| **1** | **AI Symptom Checker & Body Map** | Free-text symptom input, interactive SVG anatomical body map (front/back), duration & pain sliders, red-flag 999 emergency interception, and specialty recommendation. |
+| **2** | **Verified Specialist & Chamber Finder** | Filter Khulna specialists by specialty, area (Sadar, Sonadanga, Boyra, Khalishpur, etc.), BMDC registration, fees (BDT ৳), map view, and instant chamber serial booking. |
+| **3** | **First Aid Assistant & CPR Metronome** | Step-by-step protocols (burns, choking, bleeding, sprains, snakebites), DOs/DON'Ts against harmful myths, procedure timers, voice readout, and Web Audio 110 BPM CPR metronome. |
+| **4** | **Medical Report Reader (OCR & Biomarkers)** | Upload lab reports (PDF, JPG, PNG, TXT) or run presets (CBC Anemia, Lipid Profile, Pre-Diabetes, LFT); evaluates reference ranges and generates doctor discussion checklists. |
+| **5** | **Emergency 999 & 24/7 Ambulance Finder** | Prominent 1-tap `tel:999` dialer, verified ICU/BLS/Oxygen ambulance fleet directory with response times, SMS location copy generator, and 24/7 hospital ERs. |
+| **6** | **Healthy Weight, BMI & BMR Tracker** | Metric/Imperial BMI calculator (`BMI = kg / m²`), WHO categorization, BMR/TDEE energy guidance, and Recharts longitudinal weight history visualization. |
+| **7** | **Medicine Info & Drug Interaction Checker** | Verified Bangladesh pharmaceutical directory (Square, Beximco, Incepta, etc.), package image scan simulation, side effects, and reciprocal drug-drug contraindication checker. |
 
 ---
 
-## 🎨 UI/UX Design System
+## 🏗️ Tech Stack & 10-Day Round 3 Build Architecture
 
-- **Primary Color:** Medical Blue (`#2563EB`)
-- **Secondary Color:** Teal (`#0D9488`)
-- **Background:** Light Gray (`#F8FAFC`)
-- **Surface:** White (`#FFFFFF`)
-- **Text:** Dark Navy (`#0F172A`)
-- **Emergency:** Red (`#DC2626`)
-- **Success:** Green (`#16A34A`)
-- **Typography:** Inter & Plus Jakarta Sans
-- **Mobile First:** Responsive drawer & sticky bottom navigation bar designed for one-handed mobile triage.
+> **Compliance Notice (Aethermind Rules 3.2 & 5.3):**  
+> During **Round 1 (Nov 25 – Dec 5, 2026)**, the hackathon submission uses the **static frontend-only prototype** (`round-1-static` branch / `frontend/`) with client-side deterministic rules and verified Khulna JSON datasets. All functional backend, database, and ML model services are scheduled for implementation and incremental daily commits during the **10-Day Build Phase (Dec 11 – Dec 20, 2026)**.
 
----
+### Frontend Prototype (Round 1 Active)
+- **Framework:** React 19 + TypeScript + Vite
+- **Styling:** Tailwind CSS v4 + Lucide React Icons
+- **Visualization & Audio:** Recharts (BMI trend charts), Interactive SVG Body Map, HTML5 Web Audio API (CPR metronome), Web Speech Synthesis API
+- **Routing & State:** React Router v7, Context API (`AuthContext`, `HealthContext`) with `localStorage` persistence & 1-click Demo Patient access
 
-## 🛠️ Tech Stack & Architecture
-
-### Full-Stack Architecture
-
-```
-                    ┌────────────────────────────────────────┐
-                    │      React 19 + TypeScript + Vite      │
-                    │      Tailwind CSS v4 + Lucide Icons    │
-                    │   Interactive Body Map + Recharts      │
-                    └───────────────────┬────────────────────┘
-                                        │ REST APIs / JSON
-                                        ▼
-                    ┌────────────────────────────────────────┐
-                    │       FastAPI Backend (Python 3.14)    │
-                    │          Uvicorn ASGI Web Server       │
-                    └───────┬────────────────────────┬───────┘
-                            │                        │
-                            ▼                        ▼
-       ┌───────────────────────────────┐  ┌───────────────────────────────┐
-       │     Machine Learning & NLP    │  │       SQLite + SQLAlchemy     │
-       ├───────────────────────────────┤  ├───────────────────────────────┤
-       │ • Symptom Classifier (TF-IDF  │  │ • users (auth & profile)      │
-       │   + Multinomial Naive Bayes)  │  │ • doctors (verified BMDC)     │
-       │ • Red-Flag Emergency Triage   │  │ • hospitals & ambulances      │
-       │ • Report Biomarker OCR Parser │  │ • appointments (serials)      │
-       │ • Medicine Fuzzy Matcher &    │  │ • medicines & interactions    │
-       │   Drug Interaction Engine     │  │ • bmi_logs & health_activities│
-       └───────────────────────────────┘  └───────────────────────────────┘
-```
-
-- **Frontend:** React 19, TypeScript, Vite, Tailwind CSS v4, Lucide React, Recharts
-- **Backend:** FastAPI, Pydantic v2, Uvicorn (port 8000)
-- **Database:** SQLite with SQLAlchemy ORM (auto-seeded with verified Khulna medical records)
-- **Machine Learning & NLP:** scikit-learn (TF-IDF vectorizer + Naive Bayes/Logistic Regression), clinical red-flag triage engine, regex/biomarker parser, difflib sequence matching
-- **Deployment Region:** Khulna, Bangladesh (KMCH, Gazi Medical, Fortis Escorts, Sheikh Abu Naser, 999 Hotline)
+### Planned Full-Stack & Domain AI Architecture (Round 3: Dec 11–20)
+- **Backend API:** Python + FastAPI + Pydantic v2 + Uvicorn ASGI
+- **Database:** PostgreSQL / SQLite via SQLAlchemy 2.0 ORM (`users`, `doctors`, `hospitals`, `ambulances`, `appointments`, `medicines`, `drug_interactions`, `bmi_logs`, `health_activities`)
+- **Domain-Specific AI / ML Pipeline (Not a Basic LLM Wrapper):**
+  - **Clinical Triage Classifier:** `TfidfVectorizer` + `MultinomialNB` (`scikit-learn`) + deterministic clinical red-flag regex safety layer (`<50ms` emergency interception)
+  - **Lab Biomarker OCR & Interval Parser:** Multi-panel regex & biological reference range evaluation across CBC, Diabetes, Lipid, Liver, Kidney, Thyroid, and Electrolytes
+  - **Pharmaceutical Fuzzy Matcher:** Sequence similarity matching (`difflib`) for drug packaging + reciprocal contraindication matrix
 
 ---
 
-## 🏃 Running the Application
+## 👥 Team Information (Aethermind 2026)
 
-### 1. Start the Backend & ML Service
+| Role | Name | University & Department | Student ID | GitHub Handle | STEM? |
+|---|---|---|---|---|---|
+| **Team Leader & Full-Stack Lead** | `[Your Full Name]` | `[University Name – CSE/CS]` | `[Student ID]` | `[@github-handle]` | Yes |
+| **Member 2 (Frontend / UI-UX)** | `[Member 2 Name]` | `[University Name – Dept]` | `[Student ID]` | `[@github-handle]` | Yes |
+| **Member 3 (Backend / Data)** | `[Member 3 Name]` | `[University Name – Dept]` | `[Student ID]` | `[@github-handle]` | Yes |
+| **Member 4 (AI / Research & Pitch)** | `[Member 4 Name]` | `[University Name – Dept]` | `[Student ID]` | `[@github-handle]` | Yes |
+
+*(2–4 undergraduate members, with at least 1 STEM student and 1 Team Leader per Aethermind Rule 1.2.)*
+
+---
+
+## 🤖 AI Tools, External APIs & Open-Source Disclosure (Rule 7.2)
+
+In full compliance with **Aethermind 2026 Section 7.2 (Rules for Using AI and Outside Tools)**:
+
+1. **No Basic AI Wrapper Design:** MedNex does **not** send raw user prompts to an external chatbot API. Our triage, biomarker interval evaluator, and drug interaction analyzer run domain-specific clinical rule tables, verified Khulna BMDC registries, and structured medical parsers.
+2. **AI Coding & Documentation Assistants Used:**
+   - **Google Antigravity / AI Pair Programming Tools:** Used to accelerate React/TypeScript UI component scaffolding, responsive layout fixes, data formatting, and hackathon documentation drafting.
+3. **Open-Source Libraries & Browser APIs:**
+   - `react`, `react-dom`, `react-router-dom`, `tailwindcss`, `lucide-react`, `recharts`, `vite`, `typescript`, `oxlint`
+   - Browser-native **Web Audio API** (CPR metronome tone generation), **Web Speech API** (first-aid step audio readout), and **Canvas/Blob** export
+   - **Google Fonts:** `Inter` and `Plus Jakarta Sans`
+   - **External URI Schemes:** `tel:999` / chamber phone links and `https://www.google.com/maps/search/?api=1&query=...` for hospital/chamber directions
+4. **Visual Assets:** All UI icons (`lucide-react`) and the anatomical body map (`VisualBodyMap.tsx`) are vector SVGs. No unlabelled AI-generated images or videos are used in the application.
+
+---
+
+## 🏃 Running the Round 1 Frontend Locally
+
 ```bash
-python backend/run.py
-```
-*The FastAPI server will launch on `http://localhost:8000` with interactive Swagger docs at `http://localhost:8000/docs`.*
-
-### 2. Start the Frontend Application
-```bash
+# 1. Navigate to the frontend directory
 cd frontend
-npm run dev -- --host
-```
-*The React application will launch on `http://localhost:5173`.*
 
-### Frontend
-- **Framework:** React 19 + TypeScript
-- **Bundler:** Vite
-- **Styling:** Tailwind CSS v4
-- **Icons:** Lucide React
-- **Charts:** Recharts
-- **Routing:** React Router v7
-- **Persistence:** LocalStorage with multi-entry health timeline
+# 2. Install dependencies
+npm install
+
+# 3. Start the Vite development server
+npm run dev
+```
+
+Open `http://localhost:5173` in your browser. Click **Log In → 1-Click Demo Patient Access** to test all 7 modules immediately.
 
 ---
 
-## 📁 Project Architecture
+## 📁 Repository Structure
 
-```
-d:\Projects\med\
-├── frontend/                    # Member 1 — Frontend (details: frontend/README.md)
-│   ├── public/
+```text
+├── frontend/                        # Static Round 1 React + TypeScript Prototype
+│   ├── public/                      # Static assets & SPA redirect rules
 │   ├── src/
-│   │   ├── types/               # TypeScript interfaces (Doctor, Hospital, Ambulance, Reports, etc.)
-│   │   ├── data/                # Verified medical datasets
-│   │   │   ├── khulnaMedicalData.ts   # Khulna hospitals, verified doctors, ambulances, 999
-│   │   │   ├── firstAidData.ts        # Clinical first aid procedures (Burns, Choking, etc.)
-│   │   │   ├── sampleReports.ts       # Clinical lab panels (CBC, Lipid, LFT, Diabetic)
-│   │   │   ├── medicineDatabase.ts    # Bangladesh pharmaceuticals (Square, Beximco, etc.)
-│   │   │   └── symptomRules.ts        # NLP symptom rules & emergency red flag triage
-│   │   ├── context/
-│   │   │   ├── AuthContext.tsx        # User profile, authentication, demo switcher
-│   │   │   └── HealthContext.tsx      # Patient health records & BMI timeline
 │   │   ├── components/
-│   │   │   ├── common/                # Navbar, Footer, EmergencyBanner, MedicalDisclaimer
-│   │   │   └── dashboard/             # Sidebar, Header, MobileNav drawer & bottom bar
-│   │   ├── layouts/
-│   │   │   ├── PublicLayout.tsx       # Public website shell
-│   │   │   └── DashboardLayout.tsx    # Authenticated SaaS shell
-│   │   ├── pages/
-│   │   │   ├── LandingPage.tsx        # Full landing page with Hero, 7 features, How it works
-│   │   │   ├── LoginPage.tsx          # Login with 1-click demo patient access
-│   │   │   ├── SignupPage.tsx         # Patient registration & medical consent
-│   │   │   └── dashboard/
-│   │   │       ├── DashboardOverview.tsx      # Welcome, vitals, quick-access cards
-│   │   │       ├── SymptomCheckerPage.tsx     # Feature 1: AI Symptom Checker
-│   │   │       ├── FindDoctorsPage.tsx        # Feature 2: Khulna Specialists & Map
-│   │   │       ├── FirstAidPage.tsx           # Feature 3: AI First Aid Assistant
-│   │   │       ├── ReportAnalyzerPage.tsx     # Feature 4: Medical Report Analyzer
-│   │   │       ├── EmergencyAmbulancePage.tsx # Feature 5: Emergency Ambulance Finder
-│   │   │       ├── FitnessTrackerPage.tsx     # Feature 6: Daily Fitness & BMI Tracker
-│   │   │       ├── MedicineCheckerPage.tsx    # Feature 7: AI Medicine Information Checker
-│   │   │       ├── HealthHistoryPage.tsx      # Health records & JSON export
-│   │   │       └── SettingsPage.tsx           # Patient profile & allergies settings
-│   │   ├── App.tsx
-│   │   ├── index.css
-│   │   └── main.tsx
+│   │   │   ├── common/              # Navbar (responsive), Footer, EmergencyBanner, MedicalDisclaimer
+│   │   │   ├── dashboard/           # Header (mobile MedNex branding), Sidebar, MobileNav drawer
+│   │   │   └── symptom/             # Interactive SVG VisualBodyMap
+│   │   ├── context/                 # AuthContext & HealthContext (LocalStorage state)
+│   │   ├── data/                    # Verified Khulna doctors/hospitals, first aid, sample reports, BD drugs
+│   │   ├── layouts/                 # PublicLayout & DashboardLayout
+│   │   ├── pages/                   # LandingPage (with SDG 3 & Business Model), LoginPage, SignupPage, 10 Dashboard pages
+│   │   ├── services/                # Round 1 offline-first client API adapter
+│   │   ├── types/                   # Strict TypeScript domain interfaces
+│   │   └── utils/                   # Client-side lab report parser & translation helpers
 │   ├── package.json
-│   ├── tsconfig.json
 │   └── vite.config.ts
-├── backend/                     # Member 2 — Backend (details: backend/README.md)
-│   ├── run.py                   # FastAPI entrypoint (uvicorn, port 8000)
-│   └── app/
-│       ├── main.py              # App setup, CORS, router registry, startup seeding
-│       ├── database.py          # SQLAlchemy engine; default DB: database/mednex.db
-│       ├── models.py            # ORM models (shared contract with Member 3)
-│       ├── schemas.py           # Pydantic request/response validation
-│       ├── seed.py              # Seeds verified Khulna sample data
-│       └── routers/             # auth, doctors, hospitals, ambulances, appointments,
-│                                # medicines, symptoms, reports, fitness
-├── database/                    # Member 3 — Database (details: database/README.md)
-│   ├── mednex.db                # Development SQLite database (Khulna sample data)
-│   ├── schema.sql               # Generated SQLite DDL (9 tables + indexes)
-│   └── generate_schema.py       # Regenerates schema.sql from backend/app/models.py
-├── ai/                          # Member 4 — AI engineering (details: ai/README.md)
-│   ├── symptom_classifier.py    # TF-IDF + Naive Bayes triage & red-flag engine
-│   ├── report_parser.py         # Lab biomarker extraction & plain-language analysis
-│   └── medicine_matcher.py      # Fuzzy brand/generic medicine matching
-├── TEAM_WORK_DISTRIBUTION.md    # 4-member ownership split & 8-week plan
+├── HACKATHON_SUBMISSION.md          # Aethermind 2026 Lean Canvas, 3-Min Pitch Script & 10-Day Build Plan
+├── DOCUMENTATION.md                 # Full System Architecture & Technical Reference
+├── LICENSE                          # MIT Open-Source License
+├── vercel.json                      # Vercel SPA routing configuration
 └── README.md
 ```
 
 ---
 
-## 🏃 Running the Application Locally
+## 📄 License
 
-1. Navigate to the frontend directory:
-   ```bash
-   cd frontend
-   ```
-2. Start the development server:
-   ```bash
-   npm run dev
-   ```
-3. Open your browser and navigate to:
-   ```
-   http://localhost:5173
-   ```
-
----
+This project is open-source and licensed under the **MIT License** — see [`LICENSE`](./LICENSE) for details.
 
 ## 🛡️ Medical Disclaimer
-MedNex is a healthcare assistance platform, not a replacement for professional medical diagnosis or treatment. AI-generated information may be inaccurate. Always consult a qualified healthcare professional for medical decisions. In an emergency, contact emergency services (999) immediately.
 
+MedNex is an educational healthcare navigation and clinical triage assistance platform. It does not replace a licensed physician's examination, diagnosis, or prescription. In any life-threatening emergency, call **999** immediately or go to the nearest hospital emergency department.

@@ -98,10 +98,12 @@ export const HealthHistoryPage: React.FC = () => {
 
       {/* Filter Bar */}
       <div className="bg-white p-4 rounded-2xl border border-slate-200 flex items-center justify-between flex-wrap gap-3">
-        <div className="flex items-center gap-2">
-          <Filter className="w-4 h-4 text-slate-400" />
-          <span className="text-xs font-bold text-slate-700">Filter Activities:</span>
-          <div className="inline-flex bg-slate-100 p-1 rounded-xl">
+        <div className="flex flex-wrap items-center gap-2 min-w-0">
+          <div className="flex items-center gap-1.5">
+            <Filter className="w-4 h-4 text-slate-400 shrink-0" />
+            <span className="text-xs font-bold text-slate-700 whitespace-nowrap">Filter Activities:</span>
+          </div>
+          <div className="flex flex-wrap bg-slate-100 p-1 rounded-xl gap-1">
             {[
               { id: 'all', label: 'All Records' },
               { id: 'symptom_check', label: 'Symptom Triage' },
@@ -111,7 +113,7 @@ export const HealthHistoryPage: React.FC = () => {
               <button
                 key={item.id}
                 onClick={() => setFilterType(item.id)}
-                className={`px-3 py-1.5 rounded-lg text-xs font-bold transition ${
+                className={`px-3 py-1.5 rounded-lg text-xs font-bold transition whitespace-nowrap ${
                   filterType === item.id
                     ? 'bg-white text-blue-600 shadow-xs'
                     : 'text-slate-600 hover:text-slate-900'

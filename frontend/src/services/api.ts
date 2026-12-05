@@ -1,16 +1,23 @@
 /**
  * MedNex Unified API Client Service
- * Connects frontend modules to the FastAPI backend + ML services.
- * Features built-in fallback to local verified data if backend is offline.
+ * Round 1 Static Prototype Mode: Operates cleanly offline using verified client-side
+ * clinical datasets & deterministic evaluation engines when VITE_API_BASE_URL is unset.
  */
 
 import { Doctor, Hospital, AmbulanceProvider, MedicineInfo, DrugInteraction } from '../types';
 import { KHULNA_DOCTORS, KHULNA_HOSPITALS, KHULNA_AMBULANCES } from '../data/khulnaMedicalData';
-import { MEDICINE_DATABASE, KNOWN_DRUG_INTERACTIONS } from '../data/medicineDatabase';
+import { MEDICINE_DATABASE } from '../data/medicineDatabase';
 
-const API_BASE_URL = 'http://localhost:8000/api';
+const API_BASE_URL = (import.meta.env.VITE_API_BASE_URL as string | undefined)?.trim() || '';
 
 async function safeFetch<T>(endpoint: string, options?: RequestInit, fallbackData?: T): Promise<T> {
+  if (!API_BASE_URL) {
+    if (fallbackData !== undefined) {
+      return fallbackData;
+    }
+    throw new Error('Static Round 1 prototype mode: backend API disabled');
+  }
+
   try {
     const res = await fetch(`${API_BASE_URL}${endpoint}`, {
       ...options,

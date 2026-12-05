@@ -1,5 +1,9 @@
 # MedNex – AI-Powered Healthcare Assistance Platform
-## Complete Technical Architecture & System Documentation
+## Complete Technical Architecture & System Documentation (Aethermind 2026)
+
+> **Event:** Aethermind 2026 — National Innovation Challenge (BRAC University Computer Club)  
+> **Category:** 2.2 Medical & Healthcare | **UN SDG Alignment:** SDG 3 (Targets 3.8 & 3.d)  
+> **Round 1 Mode:** Static Frontend Prototype (`frontend/`) • **Round 3 Mode:** Full-Stack + ML (`backend/`, `ai/`, `database/`)
 
 ---
 
