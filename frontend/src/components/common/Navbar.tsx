@@ -1,8 +1,10 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { Activity, Menu, X, ShieldAlert, ArrowRight, User, LogOut } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext';
 import { useHealth } from '../../context/HealthContext';
+
+const SECTION_IDS = ['features', 'how-it-works', 'business-model', 'about-us'] as const;
 
 export const Navbar: React.FC = () => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -11,22 +13,106 @@ export const Navbar: React.FC = () => {
   const location = useLocation();
   const navigate = useNavigate();
 
-  const isCurrent = (path: string) => location.pathname === path && !location.hash;
-  const isSectionActive = (hash: string) => location.pathname === '/' && location.hash === hash;
+  const routeKey = `${location.pathname}${location.hash}`;
+  const [scrollSpy, setScrollSpy] = useState<{ key: string; section: string } | null>(null);
+  const isProgrammaticScrollRef = useRef(false);
+  const scrollUnlockTimerRef = useRef<number | null>(null);
+
+  const lockScrollSpy = () => {
+    isProgrammaticScrollRef.current = true;
+    if (scrollUnlockTimerRef.current !== null) {
+      window.clearTimeout(scrollUnlockTimerRef.current);
+    }
+    scrollUnlockTimerRef.current = window.setTimeout(() => {
+      isProgrammaticScrollRef.current = false;
+    }, 750);
+  };
+
+  // Update active section smoothly while manually scrolling the landing page
+  useEffect(() => {
+    if (location.pathname !== '/') return;
+
+    const handleScroll = () => {
+      if (isProgrammaticScrollRef.current) return;
+
+      if (window.scrollY < 160) {
+        setScrollSpy({ key: routeKey, section: 'home' });
+        return;
+      }
+
+      let current = 'home';
+      for (const id of SECTION_IDS) {
+        const el = document.getElementById(id);
+        if (el) {
+          const top = el.getBoundingClientRect().top;
+          if (top <= 160) {
+            current = id;
+          }
+        }
+      }
+      setScrollSpy({ key: routeKey, section: current });
+    };
+
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    return () => {
+      window.removeEventListener('scroll', handleScroll);
+      if (scrollUnlockTimerRef.current !== null) {
+        window.clearTimeout(scrollUnlockTimerRef.current);
+      }
+    };
+  }, [location.pathname, routeKey]);
+
+  const hashSection = location.hash.replace('#', '');
+  const activeSection =
+    location.pathname !== '/'
+      ? ''
+      : scrollSpy?.key === routeKey
+        ? scrollSpy.section
+        : SECTION_IDS.includes(hashSection as (typeof SECTION_IDS)[number])
+          ? hashSection
+          : 'home';
+
+  const handleHomeNav = (e: React.MouseEvent<HTMLAnchorElement>) => {
+    e.preventDefault();
+    setMobileMenuOpen(false);
+    lockScrollSpy();
+    setScrollSpy({ key: '/', section: 'home' });
+    if (location.pathname === '/') {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      if (location.hash) {
+        navigate('/', { replace: true });
+      }
+      return;
+    }
+    navigate('/');
+  };
 
   const handleSectionNav = (e: React.MouseEvent<HTMLAnchorElement>, sectionId: string) => {
     e.preventDefault();
     setMobileMenuOpen(false);
+    lockScrollSpy();
+    const targetRoute = `/#${sectionId}`;
+    setScrollSpy({ key: targetRoute, section: sectionId });
     if (location.pathname === '/') {
       const target = document.getElementById(sectionId);
       if (target) {
         target.scrollIntoView({ behavior: 'smooth' });
-        window.history.replaceState(null, '', `/#${sectionId}`);
-        return;
       }
+      navigate(targetRoute, { replace: true });
+      return;
     }
-    navigate(`/#${sectionId}`);
+    navigate(targetRoute);
   };
+
+  const isHomeActive = location.pathname === '/' && activeSection === 'home';
+  const isSectionActive = (id: string) => location.pathname === '/' && activeSection === id;
+
+  const sectionLinks = [
+    { id: 'features', label: t('navFeatures'), desktopClass: '' },
+    { id: 'how-it-works', label: t('navHowItWorks'), desktopClass: '' },
+    { id: 'business-model', label: 'Impact & Model', desktopClass: '' },
+    { id: 'about-us', label: t('navAbout'), desktopClass: 'hidden lg:inline' },
+  ];
 
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
@@ -47,7 +133,7 @@ export const Navbar: React.FC = () => {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between gap-4 h-16 sm:h-20">
           {/* Logo */}
-          <Link to="/" className="flex items-center gap-2.5 group shrink-0">
+          <Link to="/" onClick={handleHomeNav} className="flex items-center gap-2.5 group shrink-0">
             <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-blue-600 flex items-center justify-center text-white shadow-md shadow-blue-500/20 group-hover:bg-blue-700 transition shrink-0">
               <Activity className="w-5 h-5 sm:w-6 sm:h-6 stroke-[2.5]" />
             </div>
@@ -65,48 +151,27 @@ export const Navbar: React.FC = () => {
           <nav className="hidden md:flex items-center gap-4 lg:gap-6">
             <Link
               to="/"
-              className={`text-xs lg:text-sm font-medium whitespace-nowrap transition ${
-                isCurrent('/') ? 'text-blue-600 font-bold' : 'text-slate-600 hover:text-slate-900'
+              onClick={handleHomeNav}
+              className={`text-xs lg:text-sm whitespace-nowrap transition ${
+                isHomeActive ? 'text-blue-600 font-bold' : 'text-slate-600 hover:text-slate-900 font-medium'
               }`}
             >
               {t('navHome')}
             </Link>
-            <a
-              href="/#features"
-              onClick={(e) => handleSectionNav(e, 'features')}
-              className={`text-xs lg:text-sm font-medium whitespace-nowrap transition ${
-                isSectionActive('#features') ? 'text-blue-600 font-bold' : 'text-slate-600 hover:text-slate-900'
-              }`}
-            >
-              {t('navFeatures')}
-            </a>
-            <a
-              href="/#how-it-works"
-              onClick={(e) => handleSectionNav(e, 'how-it-works')}
-              className={`text-xs lg:text-sm font-medium whitespace-nowrap transition ${
-                isSectionActive('#how-it-works') ? 'text-blue-600 font-bold' : 'text-slate-600 hover:text-slate-900'
-              }`}
-            >
-              {t('navHowItWorks')}
-            </a>
-            <a
-              href="/#business-model"
-              onClick={(e) => handleSectionNav(e, 'business-model')}
-              className={`text-xs lg:text-sm font-medium whitespace-nowrap transition ${
-                isSectionActive('#business-model') ? 'text-blue-600 font-bold' : 'text-slate-600 hover:text-slate-900'
-              }`}
-            >
-              Impact &amp; Model
-            </a>
-            <a
-              href="/#about-us"
-              onClick={(e) => handleSectionNav(e, 'about-us')}
-              className={`hidden lg:inline text-sm font-medium whitespace-nowrap transition ${
-                isSectionActive('#about-us') ? 'text-blue-600 font-bold' : 'text-slate-600 hover:text-slate-900'
-              }`}
-            >
-              {t('navAbout')}
-            </a>
+            {sectionLinks.map((item) => (
+              <a
+                key={item.id}
+                href={`/#${item.id}`}
+                onClick={(e) => handleSectionNav(e, item.id)}
+                className={`${item.desktopClass} text-xs lg:text-sm whitespace-nowrap transition ${
+                  isSectionActive(item.id)
+                    ? 'text-blue-600 font-bold'
+                    : 'text-slate-600 hover:text-slate-900 font-medium'
+                }`}
+              >
+                {item.label}
+              </a>
+            ))}
             <Link
               to="/dashboard/emergency"
               className="inline-flex items-center gap-1.5 text-xs font-semibold text-red-600 bg-red-50 px-2.5 py-1 rounded-full border border-red-200 hover:bg-red-100 transition whitespace-nowrap shrink-0"
@@ -142,7 +207,11 @@ export const Navbar: React.FC = () => {
               <div className="flex items-center gap-2 lg:gap-3">
                 <Link
                   to="/login"
-                  className="text-xs lg:text-sm font-medium text-slate-700 hover:text-blue-600 px-2.5 lg:px-3 py-2 whitespace-nowrap shrink-0"
+                  className={`text-xs lg:text-sm px-2.5 lg:px-3 py-2 whitespace-nowrap shrink-0 transition ${
+                    location.pathname === '/login'
+                      ? 'text-blue-600 font-bold'
+                      : 'text-slate-700 hover:text-blue-600 font-medium'
+                  }`}
                 >
                   {t('navLogin')}
                 </Link>
@@ -184,39 +253,29 @@ export const Navbar: React.FC = () => {
         <div className="md:hidden border-b border-slate-200 bg-white px-4 pt-2 pb-6 space-y-2 shadow-lg">
           <Link
             to="/"
-            onClick={() => setMobileMenuOpen(false)}
-            className="block px-3 py-2 rounded-md text-base font-medium text-slate-800 hover:bg-slate-50"
+            onClick={handleHomeNav}
+            className={`block px-3 py-2 rounded-md text-base transition ${
+              isHomeActive
+                ? 'bg-blue-50 text-blue-600 font-bold'
+                : 'text-slate-800 hover:bg-slate-50 font-medium'
+            }`}
           >
             {t('navHome')}
           </Link>
-          <a
-            href="/#features"
-            onClick={(e) => handleSectionNav(e, 'features')}
-            className="block px-3 py-2 rounded-md text-base font-medium text-slate-800 hover:bg-slate-50"
-          >
-            {t('navFeatures')}
-          </a>
-          <a
-            href="/#how-it-works"
-            onClick={(e) => handleSectionNav(e, 'how-it-works')}
-            className="block px-3 py-2 rounded-md text-base font-medium text-slate-800 hover:bg-slate-50"
-          >
-            {t('navHowItWorks')}
-          </a>
-          <a
-            href="/#business-model"
-            onClick={(e) => handleSectionNav(e, 'business-model')}
-            className="block px-3 py-2 rounded-md text-base font-medium text-slate-800 hover:bg-slate-50"
-          >
-            SDG 3 Impact &amp; Business Model
-          </a>
-          <a
-            href="/#about-us"
-            onClick={(e) => handleSectionNav(e, 'about-us')}
-            className="block px-3 py-2 rounded-md text-base font-medium text-slate-800 hover:bg-slate-50"
-          >
-            {t('navAbout')}
-          </a>
+          {sectionLinks.map((item) => (
+            <a
+              key={item.id}
+              href={`/#${item.id}`}
+              onClick={(e) => handleSectionNav(e, item.id)}
+              className={`block px-3 py-2 rounded-md text-base transition ${
+                isSectionActive(item.id)
+                  ? 'bg-blue-50 text-blue-600 font-bold'
+                  : 'text-slate-800 hover:bg-slate-50 font-medium'
+              }`}
+            >
+              {item.id === 'business-model' ? 'SDG 3 Impact & Business Model' : item.label}
+            </a>
+          ))}
           <Link
             to="/dashboard/emergency"
             onClick={() => setMobileMenuOpen(false)}
